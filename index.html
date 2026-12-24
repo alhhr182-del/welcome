@@ -201,7 +201,7 @@ footer strong{display:block;color:#fff;font-size:16px;margin-bottom:6px}
 
 <script>
 {
-const q=new URLSearchParams(location.search);try{const hh=location.hash.slice(1);if(hh&&/^[A-Za-z0-9_-]+$/.test(hh)){let t=hh.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const j=JSON.parse(decodeURIComponent(escape(atob(t))));for(const kk in j){if(!q.has(kk))q.set(kk,String(j[kk]));}}}catch(e){}
+addEventListener('hashchange',()=>location.reload());const q=new URLSearchParams(location.search);try{const hh=location.hash.slice(1);if(hh&&/^[A-Za-z0-9_-]+$/.test(hh)){let t=hh.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const j=JSON.parse(decodeURIComponent(escape(atob(t))));for(const kk in j){if(!q.has(kk))q.set(kk,String(j[kk]));}}}catch(e){}
 const g=k=>(q.get(k)||'').trim().slice(0,160);
 const $=i=>document.getElementById(i),set=(i,v)=>{if(v)$(i).textContent=v};
 const safe=u=>/^https:\/\//i.test(u)?u:'';
