@@ -210,7 +210,10 @@ const n=g('n'),p=g('p'),h=g('h'),d=g('d'),t=g('t'),k=g('k'),host=g('host'),he=g(
 if(n)$('hello').textContent='Welcome, '+n.split(' ')[0]+'!';
 set('bName',n);set('bProp',h||p);set('bDate',d);
 set('tPos',p);set('tProp',h);set('tDay',[d,t].filter(Boolean).join(' at '));set('tKey',k);set('hMail',he);
-$('d1').href=safe(g('f'))||F;$('d3').href=safe(g('s'))||S;
+const FORMS=[[/seda bgc|bonifacio/i,'https://forms.cloud.microsoft/r/GRmYWcUpjP'],[/vertis/i,'https://forms.cloud.microsoft/r/M3Hk8a71d1'],[/manila bay/i,'https://forms.cloud.microsoft/r/UuNYDVReAW'],[/residences makati/i,'https://forms.cloud.microsoft/r/XYePbYdku1'],[/nuvali/i,'https://forms.cloud.microsoft/r/J4s6yvveRC'],[/atria/i,'https://forms.cloud.microsoft/r/fU2xxMJN8U'],[/capitol/i,'https://forms.cloud.microsoft/r/KbKuxruL2w'],[/central bloc/i,'https://forms.cloud.microsoft/r/tXtdKKKs2y'],[/ayala center cebu/i,'https://forms.cloud.microsoft/r/h2PyTFjXGb'],[/seda lio/i,'https://forms.cloud.microsoft/r/SbuABn7z9bS'],[/abreeza/i,'https://forms.cloud.microsoft/r/j0z83EYee0'],[/centrio/i,'https://forms.cloud.microsoft/r/Zj0Ta50Fs5']];
+const formFor=x=>{for(const [re,u] of FORMS){if(re.test(x||''))return u}return ''};
+const nf=safe(g('f'))||formFor(h);
+if(nf){$('d1').href=nf}else{$('d1').href=he?('mailto:'+he+'?subject='+encodeURIComponent('New Colleague Information Form for '+(n||'new hire'))):'#';}$('d3').href=safe(g('s'))||S;
 const u=safe(g('u'));
 if(u)$('d2').href=u;else if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(he)){$('d2').href='mailto:'+he;$('d2t').textContent='Email clear photos or scans of your requirements to '+he+'.'}else{$('d2').removeAttribute('target');$('d2').href='#';$('d2t').textContent='Reply to your welcome email with clear photos or scans of your requirements.'}
 
